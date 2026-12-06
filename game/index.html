@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mira and the Clockwork Crow — a point and click adventure</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="game-shell">
+  <header id="title-bar">
+    <h1>Mira and the Clockwork Crow</h1>
+    <p class="subtitle">A point and click adventure in Grandfather&rsquo;s attic &mdash; click what glints, talk to the crow, wake the music box.</p>
+    <div class="title-buttons">
+      <button id="hint-button" type="button">Hint</button>
+      <button id="restart-button" type="button">Restart</button>
+    </div>
+  </header>
+
+  <div id="stage">
+    <canvas id="scene" width="1280" height="720" aria-label="The clockmaker's attic: Mira, a clockwork crow, a brass lantern, a workbench with a key, a shelf with an oil can, and an old chest."></canvas>
+    <div id="cursor-tip" aria-hidden="true"></div>
+    <div id="win-banner" role="status">
+      <div class="win-title">The attic wakes up!</div>
+      <div id="win-moves" class="win-moves"></div>
+      <button id="play-again-button" type="button">Play again</button>
+    </div>
+  </div>
+
+  <section id="dialogue-bar" aria-live="polite">
+    <span id="dialogue-speaker">Mira</span>
+    <p id="dialogue-text">The attic again.</p>
+  </section>
+
+  <footer id="inventory-bar">
+    <span class="inventory-title">Pockets</span>
+    <div id="inventory-strip"></div>
+    <span id="inventory-count">0 / 2 objects</span>
+  </footer>
+
+  <p class="howto">How to play: click a glowing thing to look at it or pick it up. Click an object in your pockets to hold it, then click something in the room to use it on. Talk to the crow &mdash; it remembers what you did.</p>
+</main>
+<script src="src/scene.js"></script>
+<script src="src/dialogue.js"></script>
+<script src="src/inventory.js"></script>
+<script src="src/puzzles.js"></script>
+<script src="src/shots.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,236 @@
+/* Mira and the Clockwork Crow — warm attic styling for the page around the
+   painted canvas scene: dark wood, brass, and lamplight. No web fonts, no
+   network requests; everything is local. */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #17100a;
+  color: #f7ead0;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+#game-shell {
+  width: 1280px;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 12px 16px 24px;
+}
+
+#title-bar {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+#title-bar h1 {
+  margin: 0;
+  font-size: 28px;
+  letter-spacing: 0.5px;
+  color: #ffe9a8;
+}
+
+#title-bar .subtitle {
+  margin: 0;
+  flex: 1;
+  min-width: 280px;
+  font-size: 14px;
+  font-style: italic;
+  color: #d9c9a4;
+}
+
+.title-buttons { display: flex; gap: 8px; }
+
+.title-buttons button,
+#play-again-button {
+  font-family: Georgia, serif;
+  font-size: 14px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid #c9a227;
+  background: #2c1c0e;
+  color: #ffe9a8;
+  cursor: pointer;
+}
+
+.title-buttons button:hover,
+#play-again-button:hover {
+  background: #4a2f1c;
+}
+
+#stage {
+  position: relative;
+  margin-top: 12px;
+  border: 3px solid #8a6a2f;
+  border-radius: 10px;
+  overflow: hidden;
+  line-height: 0;
+}
+
+#scene {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: #6b4a2f;
+}
+
+#cursor-tip {
+  position: fixed;
+  display: none;
+  pointer-events: none;
+  z-index: 30;
+  background: rgba(30, 20, 10, 0.92);
+  border: 1px solid #c9a227;
+  color: #ffe9a8;
+  font-size: 13px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+#cursor-tip.visible { display: block; }
+
+#win-banner {
+  position: absolute;
+  left: 50%;
+  top: 34%;
+  transform: translate(-50%, -50%) scale(0.9);
+  display: none;
+  text-align: center;
+  background: rgba(30, 20, 10, 0.94);
+  border: 2px solid #e8c33c;
+  border-radius: 14px;
+  padding: 28px 40px;
+  line-height: 1.5;
+  box-shadow: 0 0 60px rgba(255, 200, 90, 0.45);
+  z-index: 20;
+}
+
+#win-banner.visible {
+  display: block;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.win-title {
+  font-size: 32px;
+  color: #ffe9a8;
+}
+
+.win-moves {
+  margin: 10px 0 18px;
+  font-size: 15px;
+  font-style: italic;
+  color: #d9c9a4;
+}
+
+#dialogue-bar {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  margin-top: 12px;
+  min-height: 64px;
+  padding: 14px 18px;
+  background: #241708;
+  border: 1px solid #8a6a2f;
+  border-radius: 10px;
+}
+
+#dialogue-bar.pop { animation: dialogue-pop 0.25s ease-out; }
+
+@keyframes dialogue-pop {
+  from { transform: translateY(3px); opacity: 0.6; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+#dialogue-speaker {
+  flex: 0 0 auto;
+  font-weight: bold;
+  color: #e8c33c;
+  font-size: 15px;
+  padding-top: 2px;
+}
+
+#dialogue-text {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.5;
+  color: #f7ead0;
+}
+
+#inventory-bar {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin-top: 12px;
+  padding: 10px 16px;
+  background: #241708;
+  border: 1px solid #8a6a2f;
+  border-radius: 10px;
+}
+
+.inventory-title {
+  font-weight: bold;
+  color: #e8c33c;
+  font-size: 15px;
+}
+
+#inventory-strip {
+  display: flex;
+  gap: 10px;
+  flex: 1;
+}
+
+.inv-slot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 190px;
+  height: 64px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 2px dashed #6b4a2f;
+  background: #17100a;
+}
+
+.inv-slot.filled {
+  border-style: solid;
+  border-color: #c9a227;
+  background: #2c1c0e;
+  cursor: pointer;
+}
+
+.inv-slot.filled:hover { background: #4a2f1c; }
+
+.inv-slot.selected {
+  border-color: #ffe9a8;
+  box-shadow: 0 0 12px rgba(255, 233, 140, 0.55);
+}
+
+.inv-icon { flex: 0 0 auto; }
+
+.inv-label {
+  font-size: 14px;
+  color: #ffe9a8;
+}
+
+.inv-empty {
+  color: #6b4a2f;
+  font-size: 18px;
+  letter-spacing: 4px;
+  margin: 0 auto;
+}
+
+#inventory-count {
+  font-size: 14px;
+  color: #d9c9a4;
+}
+
+.howto {
+  margin: 12px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #b09a72;
+}
